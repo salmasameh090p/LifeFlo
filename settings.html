@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+
+    <style>
+        /* ========================================
+           RESET & BASE STYLES
+           ======================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #7FBDB6;
+            /* Teal background */
+        }
+
+        /* ========================================
+           PHONE FRAME
+           ======================================== */
+
+        .phone-frame {
+            width: 375px;
+            height: 667px;
+            background: #7FBDB6;
+            /* Teal background */
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+            /* Allows scrolling if content is long */
+            padding: 40px 30px;
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .phone-frame::-webkit-scrollbar {
+            width: 0;
+            display: none;
+        }
+
+        /* ========================================
+           SETTINGS HEADER
+           ======================================== */
+
+        .settings-header {
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* ========================================
+           SETTINGS MENU CONTAINER
+           ======================================== */
+
+        .settings-menu {
+            background: #E8E8E8;
+            /* Light gray background */
+            border-radius: 12px;
+            padding: 0;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        /* ========================================
+           MENU ITEMS
+           ======================================== */
+
+        /* Each menu item */
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 20px;
+            border-bottom: 1px solid #D0D0D0;
+            /* Divider line */
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        /* Remove border from last item */
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Hover effect - slightly darker background */
+        .menu-item:hover {
+            background-color: #D8D8D8;
+        }
+
+        /* Active/pressed effect */
+        .menu-item:active {
+            background-color: #C8C8C8;
+        }
+
+        /* ========================================
+           MENU ITEM ICON
+           ======================================== */
+
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 16px;
+            color: #5A5A5A;
+            /* Dark gray for icons */
+            flex-shrink: 0;
+            /* Prevents icon from shrinking */
+        }
+
+        /* ========================================
+           MENU ITEM TEXT
+           ======================================== */
+
+        .menu-text {
+            flex: 1;
+            /* Takes up remaining space */
+            font-size: 18px;
+            color: #000000;
+            font-weight: 400;
+        }
+
+        /* ========================================
+           ARROW ICON
+           ======================================== */
+
+        .arrow-icon {
+            width: 20px;
+            height: 20px;
+            color: #5A5A5A;
+            flex-shrink: 0;
+        }
+
+        /* ========================================
+           SECTION CONTAINERS (for new sections)
+           ======================================== */
+
+        .section-container {
+            background: #E8E8E8;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        /* ========================================
+           INPUT FIELDS FOR PASSWORD SECTION
+           ======================================== */
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 14px;
+            color: #5A5A5A;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #D0D0D0;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            color: #1a1a1a;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        /* Input field focus effect */
+        .input-field:focus {
+            border-color: #20B2AA;
+        }
+
+        .input-field::placeholder {
+            color: #A0A0A0;
+        }
+
+        /* ========================================
+           BUTTONS
+           ======================================== */
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Update password button - teal color */
+        .btn-primary {
+            background-color: #20B2AA;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #1a9991;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(32, 178, 170, 0.3);
+        }
+
+        /* Delete account button - red/danger color */
+        .btn-danger {
+            background-color: #E74C3C;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #C0392B;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+        }
+
+        /* ========================================
+           DELETE ACCOUNT WARNING TEXT
+           ======================================== */
+
+        .warning-text {
+            font-size: 14px;
+            color: #E74C3C;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .info-text {
+            font-size: 13px;
+            color: #7A7A7A;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========================================
+         PHONE CONTAINER
+         ======================================== -->
+    <div class="phone-frame">
+
+        <!-- ========================================
+             SETTINGS HEADER
+             ======================================== -->
+        <div class="settings-header">Settings</div>
+
+        <!-- ========================================
+             SETTINGS MENU
+             ======================================== -->
+        <div class="settings-menu">
+
+            <!-- GENERAL -->
+            <div class="menu-item" onclick="navigate('general')">
+                <!-- Gear icon -->
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z" />
+                </svg>
+                <span class="menu-text">General</span>
+                <!-- Right arrow -->
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+            </div>
+
+            <!-- ACCOUNT -->
+            <div class="menu-item" onclick="navigate('account')">
+                <!-- User icon -->
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+                <span class="menu-text">Account</span>
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+            </div>
+
+            <!-- NOTIFICATION -->
+            <div class="menu-item" onclick="navigate('notification')">
+                <!-- Bell icon -->
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                </svg>
+                <span class="menu-text">Notification</span>
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+            </div>
+
+            <!-- PRIVACY -->
+            <div class="menu-item" onclick="navigate('privacy')">
+                <!-- Lock icon -->
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+                </svg>
+                <span class="menu-text">Privacy</span>
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+            </div>
+
+            <!-- APPEARANCE -->
+            <div class="menu-item" onclick="navigate('appearance')">
+                <!-- Palette icon -->
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                </svg>
+                <span class="menu-text">Appearance</span>
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+            </div>
+
+        </div>
+
+        <!-- ========================================
+             CHANGE PASSWORD SECTION
+             ======================================== -->
+        <div class="section-container">
+            <div class="section-title">Change Password</div>
+
+            <!-- Current password input -->
+            <div class="input-group">
+                <label class="input-label">Current Password</label>
+                <input type="password" class="input-field" id="currentPassword" placeholder="Enter current password">
+            </div>
+
+            <!-- New password input -->
+            <div class="input-group">
+                <label class="input-label">New Password</label>
+                <input type="password" class="input-field" id="newPassword" placeholder="Enter new password">
+            </div>
+
+            <!-- Confirm new password input -->
+            <div class="input-group">
+                <label class="input-label">Confirm New Password</label>
+                <input type="password" class="input-field" id="confirmPassword" placeholder="Confirm new password">
+            </div>
+
+            <!-- Update password button -->
+            <button class="btn btn-primary" onclick="updatePassword()">Update Password</button>
+
+            <!-- Info text -->
+            <div class="info-text">
+                Password must be at least 8 characters long and contain letters and numbers.
+            </div>
+        </div>
+
+        <!-- ========================================
+             DELETE ACCOUNT SECTION
+             ======================================== -->
+        <div class="section-container">
+            <div class="section-title">Delete Account</div>
+
+            <!-- Warning message -->
+            <div class="warning-text">
+                ⚠️ Warning: This action cannot be undone. All your data will be permanently deleted.
+            </div>
+
+            <!-- Delete account button -->
+            <button class="btn btn-danger" onclick="deleteAccount()">Delete Account</button>
+
+            <!-- Additional info -->
+            <div class="info-text">
+                You will lose access to all your data, including tasks, notes, and preferences.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         JAVASCRIPT
+         ======================================== -->
+    <script>
+        /* ========================================
+           NAVIGATION FUNCTION
+           Handles when user clicks on a menu item
+           ======================================== */
+        function navigate(section) {
+            alert('Navigating to ' + section.charAt(0).toUpperCase() + section.slice(1) + ' settings');
+        }
+
+        /* ========================================
+           UPDATE PASSWORD FUNCTION
+           Validates and updates user's password
+           ======================================== */
+        function updatePassword() {
+            // Get values from input fields
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Step 1: Check if all fields are filled
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                alert('Please fill in all password fields');
+                return;
+            }
+
+            // Step 2: Check if new passwords match
+            if (newPassword !== confirmPassword) {
+                alert('New passwords do not match. Please try again.');
+                return;
+            }
+
+            // Step 3: Check password strength (at least 8 characters)
+            if (newPassword.length < 8) {
+                alert('Password must be at least 8 characters long');
+                return;
+            }
+
+            // Step 4: Check if password contains both letters and numbers
+            const hasLetter = /[a-zA-Z]/.test(newPassword);
+            const hasNumber = /[0-9]/.test(newPassword);
+
+            if (!hasLetter || !hasNumber) {
+                alert('Password must contain both letters and numbers');
+                return;
+            }
+
+            // If all validations pass
+            alert('Password updated successfully!');
+
+            // Clear the input fields
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+
+            // In a real app, you would:
+            // - Send current and new password to server
+            // - Verify current password is correct
+            // - Update password in database
+            // - Send confirmation email
+        }
+
+        /* ========================================
+           DELETE ACCOUNT FUNCTION
+           Confirms and deletes user account
+           ======================================== */
+        function deleteAccount() {
+            // First confirmation - make sure user is serious
+            const firstConfirm = confirm('Are you sure you want to delete your account? This action cannot be undone.');
+
+            if (!firstConfirm) {
+                // User clicked cancel, do nothing
+                return;
+            }
+
+            // Second confirmation - double check
+            const secondConfirm = confirm('This is your final warning. All your data will be permanently deleted. Continue?');
+
+            if (!secondConfirm) {
+                // User clicked cancel on second prompt
+                return;
+            }
+
+            // If user confirmed twice
+            alert('Account deletion initiated. You will be logged out shortly.');
+
+            // In a real app, you would:
+            // - Send delete request to server
+            // - Mark account for deletion
+            // - Log user out
+            // - Send confirmation email
+            // - Redirect to login page
+            // - Actually delete data after grace period (e.g., 30 days)
+        }
+    </script>
+</body>
+
+</html>

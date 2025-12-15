@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planner</title>
+
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="tasks.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <div class="header">
+      <div class="back">←</div>
+      <div class="title">PLANNER</div>
+    </div>
+
+    <div class="bubble">
+      <input id="taskInput" type="text" placeholder="Enter task name">
+    </div>
+
+    <div class="label">Due Date (optional)</div>
+    <div class="bubble">
+      <input id="dateInput" type="date">
+    </div>
+
+    <div class="btn" id="saveBtn">Save Task</div>
+
+    <div class="section-title">Tasks (Sorted by due date)</div>
+    <div id="taskList"></div>
+
+  </div>
+
+  <!-- Link JavaScript -->
+  <script src="tasks.js"></script>
+</body>
+</html>

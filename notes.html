@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="notes.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <div class="header">
+      <div class="back">←</div>
+      <div class="title">NOTES</div>
+    </div>
+
+    <div class="bubble">
+      <input id="noteTitle" type="text" placeholder="Note title">
+    </div>
+
+    <div class="bubble">
+      <textarea id="noteContent" rows="6" placeholder="Write your note here..."></textarea>
+    </div>
+
+    <div class="btn" id="saveNoteBtn">Save Note</div>
+
+    <div id="notesList"></div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="notes.js"></script>
+</body>
+</html>
